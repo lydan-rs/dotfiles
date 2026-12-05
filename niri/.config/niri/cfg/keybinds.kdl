@@ -68,10 +68,10 @@ binds {
     Mod+CTRL+Home                       { move-column-to-first; }
     Mod+CTRL+End                        { move-column-to-last; }
 
-    Mod+Shift+Left                      { focus-monitor-left; }
-    Mod+Shift+Right                     { focus-monitor-right; }
-    Mod+Shift+UP                        { focus-monitor-up; }
-    Mod+Shift+Down                      { focus-monitor-down; }
+    // Mod+Shift+Left                      { focus-monitor-left; }
+    // Mod+Shift+Right                     { focus-monitor-right; }
+    // Mod+Shift+UP                        { focus-monitor-up; }
+    // Mod+Shift+Down                      { focus-monitor-down; }
 
     Mod+Shift+CTRL+Left                 { move-column-to-monitor-left; }
     Mod+Shift+CTRL+Right                { move-column-to-monitor-right; }
@@ -127,6 +127,9 @@ binds {
     Mod+CTRL+7                          { move-column-to-workspace 7; }
     Mod+CTRL+8                          { move-column-to-workspace 8; }
     Mod+CTRL+9                          { move-column-to-workspace 9; }
+
+		Mod+Shift+UP                   { move-workspace-up; }
+		Mod+SHIFT+Down                 { move-workspace-down; }
 
     Mod+TAB                             { focus-workspace-previous; }
 
