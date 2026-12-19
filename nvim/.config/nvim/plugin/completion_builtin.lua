@@ -2,6 +2,8 @@ if vim.g.use_blink_cmp then
 	return
 end
 
+vim.notify("Initialising builtin completion.")
+
 vim.opt.autocomplete = true
 vim.opt.complete = { 'o', ']', '.', 'f', }
 vim.opt.completeopt = {

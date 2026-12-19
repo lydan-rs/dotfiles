@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.g.use_blink_cmp = false
+vim.g.use_blink_cmp = true
 
 -- =============================================================================
 -- Plugin Hooks ================================================================

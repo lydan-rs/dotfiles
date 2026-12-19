@@ -20,6 +20,8 @@ map('n', '<C-j>', '<C-w><C-j>')
 map('n', '<C-k>', '<C-w><C-k>')
 map('n', '<C-l>', '<C-w><C-l>')
 
+map('n', '<leader>b', ':b#<CR>', { desc = "Switch to prev focused buffer"} )
+
 -- ======== Search =============================================================
 map('n', '<Leader>o', MiniFiles.open, {desc = 'Open file explorer'})
 
@@ -41,6 +43,25 @@ map("n", "<leader>fs", fzf_lua.lsp_document_symbols, { desc = "lsp document symb
 map("n", "<leader>fo", fzf_lua.builtin, { desc = "fzf-lua search options" })
 
 
+
+
+-- ======== Toggle =============================================================
+local function set_toggle_blink()
+  vim.keymap.set("n", "<leader>tb", function()
+		vim.g.blink_cmp_enabled = not vim.g.blink_cmp_enabled
+    -- turn your feature on/off here
+    set_toggle_blink() -- redefine with the new description
+  end, {
+    desc = "Toggle blink.cmp (" .. (vim.g.blink_cmp_enabled and "on" or "off") .. ")",
+  })
+end
+
+if vim.g.use_blink_cmp then
+	set_toggle_blink()
+end
+
+
+
 -- ======== LSP ================================================================
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('LSPKeybinds', { clear = true }),
@@ -59,7 +80,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
 		if supports_method("textDocument/completion") then
-			vim.lsp.completion.enable(true, client.id, buf, {
+			vim.lsp.completion.enable(not vim.g.use_blink_cmp, client.id, buf, {
 					autotrigger = true,
 			})
     end
@@ -164,5 +185,6 @@ miniclue.setup({
 		{ mode = {'n', 'x'}, keys = '<Leader>c', desc = '+Code' },
 		{ mode = {'n', 'x'}, keys = '<Leader>f', desc = '+Find' },
 		{ mode = {'n', 'x'}, keys = '<Leader>g', desc = '+GoTo' },
+		{ mode = {'n', 'x'}, keys = '<Leader>t', desc = '+Toggle' },
   },
 })
